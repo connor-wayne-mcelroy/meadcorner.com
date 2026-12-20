@@ -1,0 +1,8 @@
+name: Verify production configuration
+
+# Run manually on a reviewed main revision. No publication or submission steps.
+jobs:
+  fingerprint:
+    name: Resolve the hosted Android and iOS configuration
+    type: fingerprint
+    environment: production
