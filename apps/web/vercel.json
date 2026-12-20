@@ -45,13 +45,13 @@
       "has": [
         {
           "type": "host",
-          "value": "^(www\\.)?journal\\.example\\.test$"
+          "value": "^(www\\.)?meadcorner\\.com$"
         }
       ],
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'sha256-yzzY0LMulEvTfrM1uMZ1eC4AgAH3QLpBW46lYFx6WB8=' https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://mead-corner-api-production.up.railway.example.test https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://auth.example.test; frame-src https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri https://mead-corner-api-production.up.railway.example.test/csp-report"
+          "value": "default-src 'self'; script-src 'self' 'sha256-yzzY0LMulEvTfrM1uMZ1eC4AgAH3QLpBW46lYFx6WB8=' https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://mead-corner-api-production.up.railway.app https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://meadcorner.authkit.app; frame-src https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri https://mead-corner-api-production.up.railway.app/csp-report"
         }
       ]
     },
@@ -60,13 +60,13 @@
       "has": [
         {
           "type": "host",
-          "value": "^(preview\\.journal\\.example\\.test|mead-corner-[a-z0-9-]+-sandbox-preview\\.vercel\\.app)$"
+          "value": "^(preview\\.meadcorner\\.com|mead-corner-[a-z0-9-]+-connors-projects-d1f4f4f1\\.vercel\\.app)$"
         }
       ],
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'sha256-yzzY0LMulEvTfrM1uMZ1eC4AgAH3QLpBW46lYFx6WB8=' https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://mead-corner-api-staging.up.railway.example.test https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://auth.example.test; frame-src https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri https://mead-corner-api-staging.up.railway.example.test/csp-report"
+          "value": "default-src 'self'; script-src 'self' 'sha256-yzzY0LMulEvTfrM1uMZ1eC4AgAH3QLpBW46lYFx6WB8=' https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://mead-corner-api-staging.up.railway.app https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://meadcorner.authkit.app; frame-src https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri https://mead-corner-api-staging.up.railway.app/csp-report"
         }
       ]
     }

@@ -1,10 +1,10 @@
 # Production reference for operators
 
-This checkout uses example deployment targets. Cloning it does not connect you to production services. Native release workflows, store profiles and credentials are intentionally absent. Reconfigure and review provider bindings before deployment.
+A clone defaults to independent builds. Official provider identifiers are public so operators can audit them. Change them before connecting a fork to any provider. Store credentials, signing keys and artwork stay outside Git.
 
 The repository describes how to build, test and run the app. The operator decides **which repository, branch and people may deploy it** in each provider. A clone should work with [the local sandbox](../README.md#develop-locally) and no cloud login. An independent deployment uses [its own Firebase project and database](../SELF_HOSTING.md).
 
-## Example release paths after provider setup
+## Release paths
 
 | Event | What runs | What grants access |
 | --- | --- | --- |
@@ -46,15 +46,23 @@ The first command runs offline repository tests. The second compares committed H
 - Shared brewing code and dependency changes may affect native clients without matching the `apps/native/**` trigger. Review whether a mobile release is needed. Changes under that trigger can reach the stores automatically. [Expo documents workflow triggers and skip markers](https://docs.expo.dev/eas/workflows/syntax/). A skip marker is not an access control.
 - Test Storage policy with the sandbox. The root checkout has no tracked Firebase project selection. Check the project ID explicitly even if the operator has a local alias. The [Firebase CLI](https://firebase.google.com/docs/cli/) accepts `--project`. Use `firebase deploy --only storage --project YOUR_PROJECT_ID --dry-run` before an authorized deployment.
 
+## Official builds
+
+Use disposable checkouts. The release preparation script rewrites example text and colors in the build workspace. It verifies the digest of each private artwork bundle before writing a fixed set of images. Never commit the resulting files. Forks must use their own artwork, project IDs and domains.
+
+- Vercel production on main uses VITE_OFFICIAL=1 and MC_ARTWORK_TOKEN. Preview builds have neither. Keep the system Git variables enabled.
+- Railway builds the API with the service name and environment supplied by Railway. The service runs migrations before startup. Only the API is managed by the Railway partial.
+- EAS production uses EXPO_PUBLIC_SANDBOX=0, the MC_ARTWORK_FILE and GOOGLE_SERVICES_JSON file variables, and hosted public client settings. The production workflow can submit binaries or publish updates. Do not connect untrusted branches or forks to this project.
+
 ## Operator checks
 
 Run only on trusted code with the correct accounts selected. Keep the Vercel responses in the pipes. The checks print no environment values. Never expose operator credentials to contributor jobs.
 
 ```sh
-node .github/scripts/check-contributor-access.mjs
-vercel api /v9/projects/journal-sandbox | node .github/scripts/check-hosting.mjs --project
-vercel api /v10/projects/journal-sandbox/env | node .github/scripts/check-hosting.mjs
-railway config plan --project journal-sandbox --environment production --detailed-exit-code
+node .github/scripts/check-contributor-access.mjs --public
+vercel api /v9/projects/mead-corner | node .github/scripts/check-hosting.mjs --project
+vercel api /v10/projects/mead-corner/env | node .github/scripts/check-hosting.mjs
+railway config plan --project mead-corner --environment production --detailed-exit-code
 ```
 
 The GitHub audit defaults to a private repository. After an approved visibility change, run it with `--public` to require approval of every external workflow run while retaining the sole-writer and required-check policy. Verify an outside fork separately. Vercel checks cover project settings and metadata. Separately verify that preview endpoints, datasets and Firebase projects are isolated from production. Railway plan exit code 2 means a change is pending. Review the diff privately.

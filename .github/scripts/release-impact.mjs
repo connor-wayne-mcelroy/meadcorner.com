@@ -3,15 +3,15 @@ import { pathToFileURL } from 'node:url';
 
 // Keep this list in sync with the Railway partial. A directory ends in /.
 const workspace = ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/'];
-export const apiInputs = ['apps/api/', 'packages/brewing/measurements.ts', 'packages/brewing/package.json', ...workspace];
+export const apiInputs = ['apps/api/', 'infra/prepare.mjs', 'packages/brewing/measurements.ts', 'packages/brewing/package.json', ...workspace];
 
 export function impact(paths) {
   const touches = (...inputs) => paths.some(path => inputs.some(input =>
     input.endsWith('/') ? path.startsWith(input) : path === input));
   return {
     api: touches(...apiInputs),
-    web: touches('apps/web/', 'packages/brewing/', ...workspace),
-    native: touches('apps/native/'),
+    web: touches('apps/web/', 'infra/web/', 'infra/prepare.mjs', 'packages/brewing/', ...workspace),
+    native: touches('apps/native/', 'packages/brewing/', 'infra/prepare.mjs', 'pnpm-lock.yaml'),
     sharedMobile: touches('packages/brewing/', ...workspace),
     migrations: touches('apps/api/drizzle/', 'apps/api/drizzle.config.ts', 'apps/api/src/db/'),
     storage: touches('storage.rules', 'firebase.json', '.firebaserc'),

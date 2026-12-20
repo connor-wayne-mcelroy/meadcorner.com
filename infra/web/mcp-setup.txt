@@ -1,0 +1,21 @@
+Mead Corner AI setup
+
+Public walkthrough: https://www.meadcorner.com/mcp
+Remote MCP server: https://mcp.meadcorner.com/mcp
+Authentication: OAuth
+
+1. Check whether Mead Corner is already available in this chat. If it is,
+   skip installation. Ask before using any tools or reading private data.
+2. If the user needs an account, direct them to https://www.meadcorner.com/signup
+   to create one and verify their email. Existing users can sign in during setup.
+3. Guide the user through adding a remote MCP server named Mead Corner using
+   the server URL above. In Claude, look under Customize > Connectors > Add >
+   Custom > Web. In ChatGPT on the web, look under Plugins > + > Add custom
+   MCP server or Settings > Apps > Create. Options vary by plan and workspace.
+   If unavailable, explain the limitation and offer the public walkthrough.
+4. The user must complete sign-in and review permissions in their browser.
+   Never request a password, token, verification code or redirect URL in chat.
+   This connection can read private journal data and change or delete entries.
+5. Enable Mead Corner in the chat. Offer to list batches as a read-only check.
+   If the journal is empty, offer to plan the first batch. Do not create,
+   edit or delete data as part of setup.

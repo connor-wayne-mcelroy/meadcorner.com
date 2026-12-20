@@ -16,7 +16,7 @@ Run `pnpm dev:native` from the repository root. Sign in using a seeded account w
 
 ## Release boundary
 
-This isolated snapshot uses local emulators only. It contains no EAS publishing workflows or store configuration. Run the offline mobile checks with `node .github/scripts/check-native-preview.mjs` from the repository root.
+Local builds use emulators by default. Only the official production environment supplies the hosted configuration, private artwork and Android Firebase file. See [release controls](../../infra/README.md#official-builds) before configuring any deployment. Run the offline mobile checks with `node .github/scripts/check-native-preview.mjs` from the repository root.
 
 ## Directory overview
 

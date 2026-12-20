@@ -2,6 +2,7 @@ FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6
 RUN npm install -g pnpm@10.33.0 --no-audit --no-fund
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY infra/prepare.mjs ./infra/prepare.mjs
 COPY patches ./patches
 COPY packages/brewing/package.json ./packages/brewing/
 COPY apps/api/package.json ./apps/api/

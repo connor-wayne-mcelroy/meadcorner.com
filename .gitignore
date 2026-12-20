@@ -56,3 +56,13 @@ pgpass.conf
 .railway/.cac-migration.json
 .railway/*.plan
 .railway/*plan*.json
+
+# Generated only in disposable release builds
+/apps/native/.official-assets
+/apps/native/assets/images/
+/apps/native/google-services.json
+/apps/web/public/favicon.ico
+/apps/web/public/og-image.png
+/apps/web/public/grayscale-horizontal-cropped.svg
+/apps/web/public/mcp-setup.txt
+/apps/web/public/robots.txt
