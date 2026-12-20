@@ -111,11 +111,11 @@ export function SignInForm({ onSwitch, onForgotPassword, redirectTo }: Props) {
           sx={{ mt: 3 }}
           disabled={methods.formState.isSubmitting || !methods.formState.isValid}
         >
-          {methods.formState.isSubmitting ? 'Signing in...' : 'Sign In'}
+          {methods.formState.isSubmitting ? 'Signing in...' : 'Sign in'}
         </Button>
 
         <Typography variant="body2" align="center" sx={{ mt: 2 }}>
-          Don&apos;t have an account? <Button variant="text" onClick={onSwitch}>Sign Up</Button>
+          Don&apos;t have an account? <Button variant="text" onClick={onSwitch}>Sign up</Button>
         </Typography>
       </Box>
     </FormProvider>

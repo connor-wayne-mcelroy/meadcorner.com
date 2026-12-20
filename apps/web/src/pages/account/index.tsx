@@ -61,11 +61,14 @@ const AccountPage = () => {
         </Typography>
         <Link href={'mailto:' + supportEmail}>{supportEmail}</Link>
         {!independent && (
-          <Typography variant="body2" sx={{ mt: 1 }}>
-            Past charges? Check your subscriptions in the{' '}
-            <Link href={APPLE_SUBSCRIPTIONS_URL}>App Store</Link> or{' '}
-            <Link href={PLAY_SUBSCRIPTIONS_URL}>Google Play</Link>, or email us for help.
-          </Typography>
+          <Box component="details" sx={{ mt: 1 }}>
+            <Box component="summary" sx={{ cursor: 'pointer' }}>Past purchases</Box>
+            <Typography variant="body2" sx={{ mt: 1 }}>
+              If you subscribed before Mead Corner became free, you can review your old subscription in the{' '}
+              <Link href={APPLE_SUBSCRIPTIONS_URL}>App Store</Link> or{' '}
+              <Link href={PLAY_SUBSCRIPTIONS_URL}>Google Play</Link>, or email us for help.
+            </Typography>
+          </Box>
         )}
       </Box>
       {!independent && (

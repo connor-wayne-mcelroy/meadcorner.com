@@ -31,7 +31,7 @@ export function Tools() {
           Mead Calculators
         </Typography>
         <Typography variant="body1" color="text.secondary" paragraph>
-          Free calculators for every stage of a batch, from the first gravity reading to bottling
+          From the first gravity reading to bottling. No account needed.
         </Typography>
 
         <Box

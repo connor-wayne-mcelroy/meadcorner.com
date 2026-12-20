@@ -98,11 +98,11 @@ export function SignUpForm({ onSwitch, redirectTo }: Props) {
           sx={{ mt: 3 }}
           disabled={methods.formState.isSubmitting || !methods.formState.isValid}
         >
-          {methods.formState.isSubmitting ? 'Creating Account...' : 'Sign Up'}
+          {methods.formState.isSubmitting ? 'Creating account...' : 'Sign up'}
         </Button>
 
         <Typography variant="body2" align="center" sx={{ mt: 2 }}>
-          Already have an account? <Button variant="text" onClick={onSwitch}>Sign In</Button>
+          Already have an account? <Button variant="text" onClick={onSwitch}>Sign in</Button>
         </Typography>
 
         <Typography variant="caption" align="center" sx={{ mt: 1, display: 'block', color: 'text.secondary' }}>

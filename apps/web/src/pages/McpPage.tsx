@@ -49,7 +49,7 @@ export default function McpPage() {
           <Typography variant="h5" component="h2" gutterBottom>Connect your AI app</Typography>
           <Stack component="ol" spacing={2} sx={{ pl: 3 }}>
             <Box component="li">
-              Start in your AI app. Available options depend on your plan and workspace permissions.
+              Start in your AI app. Available options depend on your AI provider’s plan and workspace permissions.
               <Typography sx={{ mt: 1 }}>
                 <Link href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude</Link>
                 {' '}· Open Customize → Connectors → Add → Custom → Web.

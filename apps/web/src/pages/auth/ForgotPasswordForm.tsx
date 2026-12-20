@@ -67,7 +67,7 @@ export function ForgotPasswordForm({ onBack }: Props) {
         </Button>
         <Typography variant="body2" align="center" sx={{ mt: 2 }}>
           <Button variant="text" onClick={onBack}>
-            Back to Sign In
+            Back to sign in
           </Button>
         </Typography>
       </Box>
@@ -116,7 +116,7 @@ export function ForgotPasswordForm({ onBack }: Props) {
 
         <Typography variant="body2" align="center" sx={{ mt: 2 }}>
           <Button variant="text" onClick={onBack}>
-            Back to Sign In
+            Back to sign in
           </Button>
         </Typography>
       </Box>

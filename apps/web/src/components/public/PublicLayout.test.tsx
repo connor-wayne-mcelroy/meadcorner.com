@@ -33,8 +33,10 @@ describe('PublicLayout', () => {
   it('links signed-out visitors to the landing page sections', () => {
     renderLayout();
     expect(screen.getByRole('link', { name: 'Support Mead Corner' }).getAttribute('href')).toBe('/support');
+    expect(screen.queryByRole('link', { name: /pricing/i })).toBeNull();
+    expect(screen.getAllByRole('link', { name: 'Sign up' })).toHaveLength(2);
     expect(sectionLinks().map((a) => a.getAttribute('href'))).toEqual(
-      expect.arrayContaining(['/#features', '/#hydrometers', '/#pricing']),
+      expect.arrayContaining(['/#features', '/#hydrometers']),
     );
   });
 

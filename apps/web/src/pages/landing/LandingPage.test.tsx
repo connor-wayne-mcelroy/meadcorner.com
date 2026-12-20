@@ -16,11 +16,13 @@ describe('LandingPage', () => {
     expect(screen.getByRole('link', { name: /claude & chatgpt guide/i })).toHaveAttribute('href', '/mcp');
     expect(screen.getByRole('button', { name: 'Copy AI setup' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /connect claude or chatgpt/i })).toHaveAttribute('href', '/mcp');
-    for (const id of ['hydrometers', 'features', 'calculators', 'pricing']) {
+    for (const id of ['hydrometers', 'features', 'calculators']) {
       expect(container.querySelector(`section#${id}`)).not.toBeNull();
     }
-    const signups = screen.getAllByRole('link', { name: /get started free|create your free account/i });
-    expect(signups.length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText('100% free. Open source. No ads.')).toBeInTheDocument();
+    expect(container.querySelector('#pricing')).toBeNull();
+    const signups = screen.getAllByRole('link', { name: 'Sign up' });
+    expect(signups).toHaveLength(2);
     signups.forEach((link) => expect(link).toHaveAttribute('href', '/signup'));
   });
 

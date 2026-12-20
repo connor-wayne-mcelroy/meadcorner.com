@@ -62,7 +62,7 @@ export function recordPage() {
 export function trackEvent(action: 'cta_click' | 'store_click', category: 'marketing', label: string) {
   const path = publicPage(window.location.href);
   if (!path || !window.gtag) return;
-  if (!/^(hero|hero_calculators|pricing|closing|header|(app_store|google_play):(hero|footer))$/.test(label)) return;
+  if (!/^(hero|hero_calculators|closing|header|(app_store|google_play):(hero|footer))$/.test(label)) return;
   window.gtag('event', action, { event_category: category, event_label: label, ...analyticsContext(path) });
 }
 

@@ -21,7 +21,7 @@ export function SaveToBatchPrompt() {
 
   return (
     <Button variant="contained" component={RouterLink} to={`/signup${query}`} sx={{ flex: 1 }}>
-      Create a free account to save schedules to your batches
+      Sign up to save schedules to your batches
     </Button>
   );
 }

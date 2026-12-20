@@ -5,7 +5,6 @@ import { AiSetup } from '../../components/AiSetup';
 import {
   ArrowForward,
   AutoGraph,
-  CheckRounded,
   IosShare,
   LocalOffer,
   MenuBook,
@@ -25,7 +24,7 @@ export function LandingPage() {
   usePageMeta({
     title: 'Batch Journal: the batch log for meadmakers',
     description:
-      'Track gravity, nutrients and tasting notes for every mead. Connect a RAPT Pill or Tilt hydrometer, plan TOSNA schedules and use free mead calculators.',
+      'Track mead batches, connect a RAPT Pill or Tilt, and plan nutrient additions. 100% free. Open source. No ads.',
     path: '/',
   });
   useScrollToHash();
@@ -36,7 +35,6 @@ export function LandingPage() {
       <Hydrometers />
       <Features />
       <Calculators />
-      <Pricing />
       <ClosingCta />
     </>
   );
@@ -151,12 +149,15 @@ function Hero() {
                 color: c.body,
                 fontSize: { xs: '1.125rem', md: '1.25rem' },
                 lineHeight: 1.6,
-                mb: 4,
+                mb: 1.5,
                 maxWidth: 520,
               }}
             >
               Track gravity, nutrients and tasting notes for every mead you make. Connect a RAPT
               Pill or Tilt and the readings log themselves.
+            </Typography>
+            <Typography sx={{ color: c.amberDeep, fontWeight: 700, mb: 3 }}>
+              100% free. Open source. No ads.
             </Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mb: 2 }}>
               <Button
@@ -167,7 +168,7 @@ function Hero() {
                 endIcon={<ArrowForward />}
                 onClick={() => trackEvent('cta_click', 'marketing', 'hero')}
               >
-                Get started free
+                Sign up
               </Button>
               <Button
                 component={RouterLink}
@@ -184,9 +185,6 @@ function Hero() {
             <Box sx={{ mb: 3 }}>
               <AiSetup />
             </Box>
-            <Typography sx={{ color: c.muted, fontSize: '0.9rem', mb: 1 }}>
-              {independent ? 'Free on the web.' : 'Free on the web, iPhone and Android.'}
-            </Typography>
             <StoreLinks location="hero" size="small" />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
@@ -256,7 +254,7 @@ function Hydrometers() {
             ))}
           </Stack>
           <Typography sx={{ color: c.muted, fontSize: '0.9rem', mt: 3 }}>
-            Hydrometer support is free. A Tilt sends its readings through the Tilt app on a phone
+            A Tilt sends its readings through the Tilt app on a phone
             near the fermenter, or through a TiltBridge or TiltPi.
           </Typography>
         </Grid>
@@ -361,7 +359,7 @@ function Calculators() {
     <Section id="calculators" tone="white">
       <SectionHeading
         eyebrow="Calculators"
-        title="Free calculators. No account needed."
+        title="Mead calculators. No account needed."
         intro="The numbers you need at every stage of a batch. Sign up when you want to save a schedule to a recipe."
       />
       <Grid container spacing={2}>
@@ -399,53 +397,6 @@ function Calculators() {
   );
 }
 
-const FREE_ITEMS = [
-  'Unlimited batch journals and recipes',
-  'RAPT Pill and Tilt hydrometers',
-  'Nutrient schedules and every calculator',
-  'Insights across your batches',
-  'Sharing, recipe import and the community feed',
-  independent ? 'Web access on desktop and mobile' : 'Web, iPhone and Android',
-  'Bottle labels, printed on Avery sheets',
-  'Magic Tags for your bottles',
-];
-
-function CheckList({ items }: { items: string[] }) {
-  return (
-    <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
-      {items.map((item) => (
-        <Stack component="li" key={item} direction="row" spacing={1.25} alignItems="flex-start">
-          <CheckRounded aria-hidden sx={{ color: c.amberDeep, fontSize: 20, mt: '2px' }} />
-          <Typography sx={{ color: c.body }}>{item}</Typography>
-        </Stack>
-      ))}
-    </Stack>
-  );
-}
-
-function Pricing() {
-  return (
-    <Section id="pricing">
-      <SectionHeading
-        eyebrow="Pricing"
-        title="Free. Not a trial."
-        intro="Every feature is included, from your first batch to the labels and Magic Tags on your bottles."
-      />
-      <CheckList items={FREE_ITEMS} />
-      <Button
-        component={RouterLink}
-        to="/signup"
-        variant="contained"
-        size="large"
-        sx={{ mt: 4 }}
-        onClick={() => trackEvent('cta_click', 'marketing', 'pricing')}
-      >
-        Create your free account
-      </Button>
-    </Section>
-  );
-}
-
 function ClosingCta() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: c.ink, color: c.white }}>
@@ -457,7 +408,7 @@ function ClosingCta() {
           Start your next batch here.
         </Typography>
         <Typography sx={{ color: 'rgba(255,255,255,0.78)', fontSize: '1.125rem', mb: 4 }}>
-          {independent ? 'Free on the web.' : 'Free on the web, iPhone and Android. Your batches sync between all three.'}
+          {independent ? 'Keep your recipes and batch notes together.' : 'Sync your batches across the web, iPhone and Android.'}
         </Typography>
         <Button
           component={RouterLink}
@@ -467,7 +418,7 @@ function ClosingCta() {
           endIcon={<ArrowForward />}
           onClick={() => trackEvent('cta_click', 'marketing', 'closing')}
         >
-          Get started free
+          Sign up
         </Button>
       </Container>
     </Box>
