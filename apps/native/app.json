@@ -2,7 +2,7 @@
   "expo": {
     "name": "Batch Journal",
     "slug": "journal-sandbox",
-    "version": "1.2.9",
+    "version": "1.2.10",
     "orientation": "portrait",
     "scheme": "journalsandbox",
     "userInterfaceStyle": "automatic",
