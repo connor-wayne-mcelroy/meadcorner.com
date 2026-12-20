@@ -1,6 +1,6 @@
 # Mead Corner
 
-Mead Corner is a free mead-making journal. Track batches and gravity readings, plan additions, print bottle labels and link bottles to batches with QR codes.
+Mead Corner is a free, open-source mead-making journal licensed under [Apache 2.0](LICENSE). Track batches and gravity readings, plan additions, print bottle labels and link bottles to batches with QR codes.
 
 [Develop locally](#develop-locally) · [Run your own instance](SELF_HOSTING.md) · [Contribute](CONTRIBUTING.md) · [Report a vulnerability](SECURITY.md)
 
@@ -93,10 +93,6 @@ docker compose -f sandbox/compose.yaml down
 The clients authenticate with Firebase and send ID tokens to the API. PostgreSQL holds the journal records. Photos and labels go directly to Firebase Storage under the user's ID. The [Storage rules](storage.rules) and API ownership checks both matter.
 
 See [project governance](GOVERNANCE.md) for the roadmap and release process, and the [changelog](CHANGELOG.md) for release notes.
-
-## License status
-
-This checkout is being prepared for open-source publication. A software license and asset permissions are still under review. The hosting guide describes technical setup for authorized operators.
 
 ## License and branding
 

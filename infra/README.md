@@ -65,7 +65,7 @@ vercel api /v10/projects/mead-corner/env | node .github/scripts/check-hosting.mj
 railway config plan --project mead-corner --environment production --detailed-exit-code
 ```
 
-The GitHub audit defaults to a private repository. After an approved visibility change, run it with `--public` to require approval of every external workflow run while retaining the sole-writer and required-check policy. Verify an outside fork separately. Vercel checks cover project settings and metadata. Separately verify that preview endpoints, datasets and Firebase projects are isolated from production. Railway plan exit code 2 means a change is pending. Review the diff privately.
+Run the GitHub audit with `--public` to verify that outside contributors need approval to run workflows, only the owner has write access, and the required checks protect main. Verify an outside fork separately. Vercel checks cover project settings and metadata. Separately verify that preview endpoints, datasets and Firebase projects are isolated from production. Railway plan exit code 2 means a change is pending. Review the diff privately.
 
 After a merge, [Verify main](../.github/scripts/verify-main.mjs) checks the exact commit for a merged PR and inspects individual GitHub statuses. Railway staging and production share a status name. Only the expected production service and environment qualify for API changes. For an unrelated diff, an explicit skip from that service is acceptable. The check also probes the website headers and production units endpoint. It runs after deployment starts and cannot block it. A failure calls for investigation before another release.
 

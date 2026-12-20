@@ -12,7 +12,7 @@ Pull requests scan the new commits with Gitleaks, including values removed in la
 
 ## Before opening the repository
 
-The owner can run `node .github/scripts/check-contributor-access.mjs` from a trusted checkout with GitHub CLI authenticated. It reads the official private repository's current access and rules, Actions defaults, fork policy, runners and secret and variable counts. CI exercises synthetic fixtures only. Never give external code an administrative token.
+The owner can run `node .github/scripts/check-contributor-access.mjs --public` from a trusted checkout with GitHub CLI authenticated. It reads the official public repository's current access and rules, Actions defaults, fork policy, runners and secret and variable counts. CI exercises synthetic fixtures only. Never give external code an administrative token.
 
 Before public launch, recheck the [public fork workflow approval policy](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). Require approval for all outside collaborators. Use a separate account without write access and a harmless fork PR against an isolated candidate. Confirm the run waits for approval, has read-only permissions after approval, and cannot merge. Verify no provider deploys a service, runs migrations or publishes a mobile update. Record the source fork, SHA and run links privately. A same-repository PR cannot verify this behavior.
 
