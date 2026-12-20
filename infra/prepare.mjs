@@ -69,7 +69,11 @@ async function prepare(app) {
     return;
   }
   if (app === 'web') {
-    if (process.env.VERCEL_ENV !== 'production' || process.env.VERCEL_GIT_REPO_ID !== '1504806020') return;
+    if (process.env.VERCEL_ENV !== 'production') return;
+    if (process.env.VERCEL_GIT_REPO_ID !== '1504806020') {
+      if (process.env.VITE_OFFICIAL === '1') throw Error('Unexpected production repository');
+      return;
+    }
     if (process.env.VITE_OFFICIAL !== '1') throw Error('Missing production build flag');
     if (process.env.VERCEL_GIT_COMMIT_REF !== 'main') throw Error('Unexpected production source');
     await artwork('web', join(base, 'public'));
