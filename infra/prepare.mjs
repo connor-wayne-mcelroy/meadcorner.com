@@ -20,6 +20,7 @@ export function officialText(source) {
     .replaceAll('test.example.journal', 'com.xyzz.MeadCorner')
     .replaceAll('BATCH JOURNAL', 'MEAD CORNER')
     .replaceAll(/(?<!Add to )Batch Journal/g, 'Mead Corner')
+    .replaceAll('#B8C5FF', '#FFA726')
     .replaceAll('#414E90', '#B44907').replaceAll('#24646B', '#375B97')
     .replaceAll('#A9BCF9', '#FFA726').replaceAll('#E9EDFC', '#FFF1E6');
 }
@@ -95,6 +96,7 @@ async function prepare(app) {
     if (existsSync(stamp) && readFileSync(stamp, 'utf8') === digests.native) return;
     await artwork('native', join(base, 'assets/images'));
     for (const dir of ['app', 'screens', 'components', 'hooks', 'utils']) prepareSources(join(base, dir));
+    update(join(base, 'theme/index.ts'));
     update(join(base, 'runtime.ts'));
     writeFileSync(stamp, digests.native);
   } else throw Error('Unknown build target');
