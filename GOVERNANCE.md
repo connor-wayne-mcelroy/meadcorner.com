@@ -17,7 +17,7 @@ Independent deployments have separate accounts, data, domains, credentials and s
 ## Roadmap
 
 - **Now** — make development reproducible and document an independent installation, backup and recovery.
-- **Before publication** — verify outside contributions in isolation, clear licenses and third-party assets, and review repository history and deployment access.
+- **Contributor safety** — test the review process with an outside fork and check deployment permissions when integrations change.
 - **Ongoing** — preserve existing QR links, keep brewing tools free, and prioritize data integrity, accessible interfaces and reliable exports.
 
 These priorities can change as contributors and brewers report issues. They are not release dates.
