@@ -1,10 +1,10 @@
 # Production reference for operators
 
-This private rehearsal has no active provider links. All targets below are examples. Native release workflows, store profiles and credentials are intentionally absent. Reconfigure and review provider bindings before deployment.
+This checkout uses example deployment targets. Cloning it does not connect you to production services. Native release workflows, store profiles and credentials are intentionally absent. Reconfigure and review provider bindings before deployment.
 
 The repository describes how to build, test and run the app. The operator decides **which repository, branch and people may deploy it** in each provider. A clone should work with [the local sandbox](../README.md#develop-locally) and no cloud login. An independent deployment uses [its own Firebase project and database](../SELF_HOSTING.md).
 
-## Release paths
+## Example release paths after provider setup
 
 | Event | What runs | What grants access |
 | --- | --- | --- |
