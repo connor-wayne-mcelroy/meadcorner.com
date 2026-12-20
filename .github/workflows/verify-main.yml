@@ -22,8 +22,8 @@ jobs:
           persist-credentials: false
       - run: node --test .github/scripts/verify-main.test.mjs
   verify:
-    # Enable only after the production providers are connected and verified.
-    if: false && github.event_name == 'push' && github.repository == 'connor-wayne-mcelroy/meadcorner.com'
+    # Inspect the official production providers only after a protected main merge.
+    if: github.event_name == 'push' && github.repository == 'connor-wayne-mcelroy/meadcorner.com'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
