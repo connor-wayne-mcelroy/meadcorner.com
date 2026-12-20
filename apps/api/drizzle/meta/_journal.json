@@ -1,0 +1,97 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1777837401434,
+      "tag": "0000_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1777840329384,
+      "tag": "0001_add-users-last-login-at",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1777852636756,
+      "tag": "0002_add-user-profile-fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1779042327459,
+      "tag": "0003_add-batch-comments",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792259906186,
+      "tag": "0004_add-hydrometers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797294178773,
+      "tag": "0005_add-custom-hydrometer-brands",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797369287984,
+      "tag": "0006_add-journal-batch-indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797370075667,
+      "tag": "0007_add-reminder-completed-at",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797381346155,
+      "tag": "0008_add-mcp-connector",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797384180367,
+      "tag": "0009_repair-cross-owner-ingredients",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797384625820,
+      "tag": "0010_stripe-fulfillments-and-promo-status",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797394036485,
+      "tag": "0011_add-like-notified-at",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797642446672,
+      "tag": "0012_mcp-consents",
+      "breakpoints": true
+    }
+  ]
+}

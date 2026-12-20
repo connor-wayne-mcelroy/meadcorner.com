@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Batch Journal",
+    "slug": "journal-sandbox",
+    "version": "1.2.9",
+    "orientation": "portrait",
+    "scheme": "journalsandbox",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "test.example.journal",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Batch Journal uses the camera to scan QR codes on bottle tags and to take photos for your batch journal."
+      }
+    },
+    "android": {
+      "package": "test.example.journal"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {}
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "enabled": false
+    }
+  }
+}

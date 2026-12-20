@@ -1,0 +1,10 @@
+{
+  "repository": "connor-wayne-mcelroy/meadcorner.com",
+  "webOrigin": "https://www.journal.example.test",
+  "apiOrigin": "https://mead-corner-api-production.up.railway.example.test",
+  "railway": {
+    "context": "mead-corner - mead-corner-api",
+    "serviceUrl": "https://railway.com/project/00000000-0000-4000-8000-000000000001/service/00000000-0000-4000-8000-000000000002",
+    "productionEnvironment": "00000000-0000-4000-8000-000000000003"
+  }
+}

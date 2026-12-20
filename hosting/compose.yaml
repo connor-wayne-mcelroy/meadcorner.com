@@ -1,0 +1,57 @@
+name: meadcorner-host
+services:
+  db:
+    image: postgres:16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: journal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database administrator password}
+      JOURNAL_PASSWORD: ${JOURNAL_PASSWORD:?Set a separate application password}
+    volumes:
+      - journal:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-journal.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "journal"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    build:
+      context: ..
+      dockerfile: hosting/Dockerfile
+      args:
+        VITE_FIREBASE_API_KEY: ${FIREBASE_API_KEY:?Use your Firebase web configuration}
+        VITE_FIREBASE_AUTH_DOMAIN: ${FIREBASE_AUTH_DOMAIN:?Required}
+        VITE_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?Required}
+        VITE_FIREBASE_STORAGE_BUCKET: ${FIREBASE_STORAGE_BUCKET:?Required}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${FIREBASE_MESSAGING_SENDER_ID:?Required}
+        VITE_FIREBASE_APP_ID: ${FIREBASE_APP_ID:?Required}
+        VITE_SUPPORT_EMAIL: ${SUPPORT_EMAIL:?Required}
+    environment:
+      NODE_ENV: production
+      FRONTEND_URL: ${SITE_ORIGIN:?Set an HTTPS origin}
+      PUBLIC_API_ORIGIN: ${SITE_ORIGIN}
+      WEB_BASE_URL: ${SITE_ORIGIN}
+      TAGS_FRONTEND_URL: ${SITE_ORIGIN}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID}
+      FIREBASE_STORAGE_BUCKET: ${FIREBASE_STORAGE_BUCKET}
+      JOURNAL_PASSWORD: ${JOURNAL_PASSWORD}
+      HYDROMETER_TOKEN_KEY: ${HYDROMETER_TOKEN_KEY:?Use 64 random hex digits}
+    secrets: [firebase_admin]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8091:3000"
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/units').then(async r=>{if(!r.ok||!(await r.json()).some(u=>u.key==='gallons'))process.exit(1)})"]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+volumes:
+  journal:
+secrets:
+  firebase_admin:
+    file: ${FIREBASE_ADMIN_FILE:?Absolute path to a service account JSON outside this checkout}

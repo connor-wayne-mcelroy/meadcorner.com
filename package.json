@@ -1,0 +1,19 @@
+{
+  "name": "mead-corner",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "release:impact": "node .github/scripts/release-impact.mjs",
+    "infra:check": "node --test .github/scripts/*.test.mjs",
+    "dev": "docker compose -f sandbox/compose.yaml -f sandbox/dev.yaml up --build --watch",
+    "dev:down": "docker compose -f sandbox/compose.yaml -f sandbox/dev.yaml down",
+    "dev:api": "pnpm --filter @meadcorner/api dev",
+    "dev:web": "pnpm --filter @meadcorner/web dev",
+    "dev:native": "pnpm --filter @meadcorner/native start",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "railway": "3.26.0"
+  }
+}

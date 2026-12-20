@@ -1,0 +1,1 @@
+ALTER TABLE "mead_batches" ADD COLUMN "like_notified_at" timestamp with time zone;

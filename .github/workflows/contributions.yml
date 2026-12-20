@@ -1,0 +1,57 @@
+name: Contribution tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the locked web workspace without lifecycle scripts
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund pnpm@10.33.0
+          "$RUNNER_TEMP/node_modules/.bin/pnpm" --filter @meadcorner/web... install --frozen-lockfile --ignore-scripts
+      - name: Check types and run the web suite
+        working-directory: apps/web
+        run: |
+          node_modules/.bin/tsc -b
+          node_modules/.bin/vitest run --maxWorkers=2
+
+  native:
+    uses: ./.github/workflows/native-security.yml
+
+  api-and-sandbox:
+    uses: ./.github/workflows/sandbox.yml
+
+  # One stable check for the ruleset, including docs-only PRs.
+  contribution-tests:
+    if: always()
+    needs: [web, native, api-and-sandbox]
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require every suite to succeed
+        env:
+          WEB: ${{ needs.web.result }}
+          NATIVE: ${{ needs.native.result }}
+          BACKEND: ${{ needs.api-and-sandbox.result }}
+        run: |
+          echo "Web $WEB, native $NATIVE, API and sandbox $BACKEND"
+          test "$WEB" = success && test "$NATIVE" = success && test "$BACKEND" = success

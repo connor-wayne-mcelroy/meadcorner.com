@@ -1,0 +1,60 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Security floors for transitive dependencies (mostly under firebase-admin)
+# whose parents haven't picked up the fixes. Each selector only lifts versions
+# below the patched release, within the same major. Remove an entry once
+# `pnpm audit --prod` shows the parent resolves a fixed version by itself.
+# See docs/plans/security-review-followups.md, item 5.
+overrides:
+  "protobufjs@>=7 <7.6.6": "^7.6.6"
+  "@protobufjs/utf8@<1.1.1": "^1.1.1"
+  "websocket-driver@<0.8.3": "^0.8.3"
+  "@grpc/grpc-js@>=1 <1.14.5": "^1.14.5"
+  "@fastify/busboy@>=3 <3.2.2": "^3.2.2"
+  "fast-xml-parser@>=5 <5.12.1": "^5.12.1"
+  "fast-xml-builder@<1.1.7": "^1.1.7"
+  "form-data@>=2 <2.5.6": "^2.5.6"
+  "@tootallnate/once@>=2 <2.0.1": "^2.0.1"
+  "qs@>=6 <6.16.1": "^6.16.1"
+  "semver@>=7 <7.8.6": "^7.8.6"
+  "cross-spawn@>=7 <7.1.1": "^7.1.1"
+  "shell-quote@>=1 <1.9.0": "^1.9.0"
+  "@xmldom/xmldom@>=0.8 <0.8.15": "^0.8.15"
+  "brace-expansion@>=1 <1.1.20": "^1.1.20"
+  "brace-expansion@>=2 <2.1.6": "^2.1.6"
+  "brace-expansion@>=5 <5.0.11": "^5.0.11"
+  "browserslist@>=4 <4.28.7": "^4.28.7"
+  "compression@>=1 <1.8.2": "^1.8.2"
+  "follow-redirects@>=1 <1.16.2": "^1.16.2"
+  "form-data@>=4 <4.0.6": "^4.0.6"
+  "js-yaml@>=3 <3.15.2": "^3.15.2"
+  "js-yaml@>=4 <4.3.2": "^4.3.2"
+  "nanoid@>=3 <3.3.18": "^3.3.18"
+  "node-forge@>=1 <1.4.1": "^1.4.1"
+  "postcss@>=8 <8.5.18": "^8.5.18"
+  "source-map-js@>=1 <1.2.2": "^1.2.2"
+  "ws@>=7 <7.5.14": "^7.5.14"
+  "ws@>=8 <8.23.0": "^8.23.0"
+  "@expo/cli@55.0.26>zod": "4.6.7"
+  "@babel/core@>=7 <7.29.6": "^7.29.6"
+  "@humanfs/node@>=0.16 <0.16.8": "^0.16.8"
+  "semver@>=6 <6.3.2": "^6.3.2"
+  "terser@>=5 <5.51.3": "^5.51.3"
+  # These consumers use the named exports. Leave glob 7 and minimatch 3
+  # alone because their legacy callers require callable CommonJS modules.
+  "glob@>=13 <14.0.6": "14.0.6"
+  "minimatch@>=10 <11.0.18": "11.0.18"
+  "uuid@>=7 <11.1.1": "11.1.1"
+  "css-select@5.2.2>css-what": "8.1.0"
+  "metro@0.83.6": "0.83.8"
+  # The patched decoder is ESM. Adapt query-string's CJS import below.
+  "query-string@7.1.3>decode-uri-component": "0.5.1"
+
+  # Drizzle's legacy loader only calls transform and transformSync. Use
+  # Drizzle's own patched esbuild line instead of the bundled 0.18 server.
+  "@esbuild-kit/core-utils@3.3.2>esbuild": "0.25.12"
+
+patchedDependencies:
+  query-string@7.1.3: patches/query-string@7.1.3.patch

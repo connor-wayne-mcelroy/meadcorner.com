@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      target: development
+    init: true
+    develop:
+      watch:
+        - action: sync
+          path: ../apps/web/src
+          target: /workspace/apps/web/src
+          include: ["**/*.ts", "**/*.tsx", "**/*.css", "**/*.svg"]
+          ignore: ["firebase.ts", "**/.*", "**/node_modules/"]
+        - action: sync
+          path: ../apps/api/src
+          target: /workspace/apps/api/src
+          include: ["**/*.ts", "**/*.tsx"]
+          ignore: ["**/.*", "**/node_modules/"]
+        - action: sync
+          path: ../packages/brewing
+          target: /workspace/packages/brewing
+          include: ["*.ts"]
+          ignore: ["node_modules/", "dist/"]

@@ -1,0 +1,39 @@
+name: Dependency audit
+
+on:
+  # Required on main. Path filters would leave unrelated PRs waiting forever.
+  pull_request:
+  schedule:
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Show release impact of the proposed merge
+        if: github.event_name == 'pull_request'
+        run: node .github/scripts/release-impact.mjs HEAD^1 >> "$GITHUB_STEP_SUMMARY"
+      - name: Test repository controls with synthetic fixtures
+        run: node --test .github/scripts/*.test.mjs
+      - name: Install the pinned audit tool outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: npm install --ignore-scripts --no-audit --no-fund pnpm@10.33.0
+      - name: Check production and development dependencies for new moderate or higher advisories
+        env:
+          npm_config_manage_package_manager_versions: 'false'
+        run: |
+          set -eo pipefail
+          "$RUNNER_TEMP/node_modules/.bin/pnpm" -r list glob --lockfile-only --depth Infinity --json | node .github/scripts/check-glob.mjs
+          status=0
+          "$RUNNER_TEMP/node_modules/.bin/pnpm" audit --json > "$RUNNER_TEMP/audit.json" || status=$?
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          node .github/scripts/check-audit.mjs "$RUNNER_TEMP/audit.json"

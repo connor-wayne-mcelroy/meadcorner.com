@@ -1,0 +1,58 @@
+node_modules/
+
+# Local chat attachments can include private screenshots and documents
+.codex-attachments/
+
+# Claude Code per-developer permission state (settings.json stays tracked)
+.claude/settings.local.json
+# Session worktrees (see CLAUDE.md)
+.claude/worktrees/
+
+# Local credentials, signing keys and private deployment configuration
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+credentials.json
+*firebase-adminsdk*.json
+service-account*.json
+serviceAccount*.json
+firebase-debug*.log
+*.pem
+*.key
+*.pfx
+*.ppk
+.vercel/
+.aws/
+.firebase/
+/.firebaserc
+application_default_credentials.json
+
+# Local database exports. Keep plain SQL migrations trackable.
+*.dump
+*.dump.gz
+*.sql.gz
+*.sql.zip
+*.sql.tar.gz
+*.pgdump
+*.pgdump.gz
+*.pgpass
+.pgpass
+pgpass.conf
+
+# Local infrastructure state, plans and variable values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+
+# Local Railway migration metadata and saved plans
+.railway/.cac-migration.json
+.railway/*.plan
+.railway/*plan*.json

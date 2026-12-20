@@ -1,0 +1,31 @@
+name: Web privacy checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'apps/api/src/routes/cspReport*'
+      - '.github/workflows/privacy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund pnpm@10.33.0
+          "$RUNNER_TEMP/node_modules/.bin/pnpm" --filter @meadcorner/api --filter @meadcorner/web install --frozen-lockfile --ignore-scripts
+      - name: Check report redaction
+        working-directory: apps/api
+        run: node_modules/.bin/vitest run src/routes/cspReport.test.ts
+      - name: Check analytics, CSP and connection handoff
+        working-directory: apps/web
+        run: node_modules/.bin/vitest run src/utils/privateUploads.test.ts src/utils/prepareUpload.test.ts src/hooks/useGoogleAnalytics.test.ts src/cspHashes.test.ts src/pages/connect/ConnectPage.test.tsx

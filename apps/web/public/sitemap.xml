@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.journal.example.test/</loc></url>
+  <url><loc>https://www.journal.example.test/tools</loc></url>
+  <url><loc>https://www.journal.example.test/tools/abv-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/og-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/tosna30-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/backsweetening-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/step-feed-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/fortification-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/brix-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/tools/refractometer-correction-calculator</loc></url>
+  <url><loc>https://www.journal.example.test/signup</loc></url>
+</urlset>

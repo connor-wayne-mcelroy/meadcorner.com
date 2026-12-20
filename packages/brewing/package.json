@@ -1,0 +1,16 @@
+{
+  "name": "@meadcorner/brewing",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./measurements": {
+      "meadcorner-compiled": "./dist/measurements.js",
+      "default": "./measurements.ts"
+    },
+    "./*": "./*.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

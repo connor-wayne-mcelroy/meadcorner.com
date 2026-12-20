@@ -1,0 +1,60 @@
+name: meadcorner-sandbox
+networks:
+  ingress: {}
+  default:
+    internal: true
+services:
+  db:
+    image: postgres:16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+    environment:
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: sandbox
+      POSTGRES_DB: sandbox
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sandbox"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  firebase:
+    build:
+      context: ..
+      dockerfile: sandbox/Firebase.Dockerfile
+    healthcheck:
+      test: ["CMD", "node", "-e", "Promise.all([9099,9199].map(p=>fetch('http://127.0.0.1:'+p)))"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build:
+      context: ..
+      dockerfile: sandbox/App.Dockerfile
+    network_mode: service:firebase
+    depends_on:
+      db:
+        condition: service_healthy
+      firebase:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5180/api/units').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  gateway:
+    image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    networks: [ingress, default]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5180/api/units"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "127.0.0.1:9099:9099"
+      - "127.0.0.1:9199:9199"
+      - "127.0.0.1:5180:5180"

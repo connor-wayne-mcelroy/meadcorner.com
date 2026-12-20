@@ -1,0 +1,50 @@
+{
+  "name": "@meadcorner/api",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./app-type": {
+      "types": "./src/app-type.ts"
+    }
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc ../../packages/brewing/measurements.ts --target ES2022 --module NodeNext --skipLibCheck --outDir ../../packages/brewing/dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node --conditions=meadcorner-compiled dist/src/index.js",
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@hono/firebase-auth": "^1.4.2",
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-validator": "^0.9.1",
+    "@meadcorner/brewing": "workspace:*",
+    "@modelcontextprotocol/server": "2.3.1",
+    "@types/qrcode": "^1.5.5",
+    "dotenv": "^16.5.0",
+    "drizzle-orm": "^0.45.4",
+    "firebase-admin": "^13.10.0",
+    "hono": "^4.13.27",
+    "hono-rate-limiter": "^0.4.2",
+    "jose": "5.10.0",
+    "pdfkit": "^0.17.1",
+    "pg": "^8.16.0",
+    "qrcode": "^1.5.4",
+    "resend": "^4.0.1",
+    "stripe": "^18.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/pdfkit": "^0.17.2",
+    "@types/pg": "^8.15.4",
+    "dotenv-cli": "^8.0.0",
+    "drizzle-kit": "^0.31.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

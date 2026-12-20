@@ -1,0 +1,41 @@
+name: Verify main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/scripts/verify-main*.mjs'
+      - '.github/workflows/verify-main.yml'
+      - '.github/scripts/release-impact.mjs'
+      - 'infra/official.json'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test .github/scripts/verify-main.test.mjs
+  verify:
+    # Enable only after the production providers are connected and verified.
+    if: false && github.event_name == 'push' && github.repository == 'connor-wayne-mcelroy/meadcorner.com'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: node .github/scripts/verify-main.mjs --verify
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}

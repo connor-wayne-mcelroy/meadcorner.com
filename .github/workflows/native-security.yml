@@ -1,0 +1,36 @@
+name: Native security checks
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install workspace dependencies without lifecycle scripts
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund pnpm@10.33.0
+          "$RUNNER_TEMP/node_modules/.bin/pnpm" --filter @meadcorner/native... install --frozen-lockfile --ignore-scripts
+      - name: Check native tooling and SVG dependencies
+        run: node .github/scripts/check-native-deps.mjs
+      - name: Verify native tests with synthetic settings
+        working-directory: apps/native
+        env:
+          EXPO_NO_DOTENV: '1'
+          EXPO_OFFLINE: '1'
+          EXPO_PUBLIC_API_URL: https://hosted.example.test/api
+        run: node_modules/.bin/jest --runInBand --silent
+      - name: Check offline Android and iOS preview exports
+        run: node .github/scripts/check-native-preview.mjs

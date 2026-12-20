@@ -1,0 +1,54 @@
+name: migration-lint
+
+on:
+  pull_request:
+    paths:
+      - 'apps/api/drizzle/**'
+      - '.github/workflows/migration-lint.yml'
+
+# Read-only token: this job only checks out and lints.
+permissions:
+  contents: read
+
+jobs:
+  squawk:
+    name: squawk
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to a commit, not a movable tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The diff below needs history back to the PR base.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Excluded rules:
+      #   require-timeout-settings — drizzle doesn't emit SET statement_timeout;
+      #     manual review catches the cases where a real migration needs it.
+      #   prefer-robust-stmts — drizzle never emits IF NOT EXISTS (the journal
+      #     handles re-runnability) and drizzle's migrate runner already wraps
+      #     statements in a transaction. Squawk can't see either.
+      #
+      # Changed files come from git as NUL-separated paths and reach squawk as
+      # separate arguments, so no filename is ever parsed as shell.
+      - name: Lint changed migrations
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/squawk"
+          curl --fail --silent --show-error --location --retry 3 -o "$bin" \
+            https://github.com/sbdchd/squawk/releases/download/v2.75.0/squawk-linux-x64
+          echo "def514307e277cb4cd3a9de2c5c7b8eb1b600d02466afe45266b55737a2d6cc0  $bin" | sha256sum --check
+          chmod +x "$bin"
+          options=(--exclude require-timeout-settings,prefer-robust-stmts)
+          printf 'SELECT 1;\n' > "$RUNNER_TEMP/smoke.sql"
+          "$bin" "${options[@]}" -- "$RUNNER_TEMP/smoke.sql"
+          git diff -z --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD -- 'apps/api/drizzle/*.sql' > "$RUNNER_TEMP/files"
+          mapfile -d '' files < "$RUNNER_TEMP/files"
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No changed migrations."
+            exit 0
+          fi
+          "$bin" "${options[@]}" -- "${files[@]}"
