@@ -39,12 +39,12 @@ describe('CSP reporting destinations', () => {
   };
 
   it.each([
-    ['www.journal.example.test', 'production'],
-    ['journal.example.test', 'production'],
-    ['preview.journal.example.test', 'staging'],
-    ['mead-corner-abc123def-sandbox-preview.vercel.app', 'staging'],
-    ['mead-corner-git-topic-sandbox-preview.vercel.app', 'staging'],
-    ['preview.journal.example.test.evil.com', ''],
+    ['www.meadcorner.com', 'production'],
+    ['meadcorner.com', 'production'],
+    ['preview.meadcorner.com', 'staging'],
+    ['mead-corner-abc123def-connors-projects-d1f4f4f1.vercel.app', 'staging'],
+    ['mead-corner-git-topic-connors-projects-d1f4f4f1.vercel.app', 'staging'],
+    ['preview.meadcorner.com.evil.com', ''],
     ['other.vercel.app', ''],
   ])('selects the right policy for %s', (host, environment) => {
     const policies = config.headers
@@ -55,10 +55,10 @@ describe('CSP reporting destinations', () => {
       .filter(header => header.key === 'Content-Security-Policy-Report-Only');
     expect(policies).toHaveLength(environment ? 1 : 0);
     if (!environment) return;
-    const api = 'https://mead-corner-api-' + environment + '.up.railway.example.test';
+    const api = 'https://mead-corner-api-' + environment + '.up.railway.app';
     const directives = policies[0].value.split('; ');
     expect(directives).toContain('report-uri ' + api + '/csp-report');
     const connections = directives.find(d => d.startsWith('connect-src '))!.split(' ');
-    expect(connections.filter(url => url.includes('railway.example.test'))).toEqual([api]);
+    expect(connections.filter(url => url.includes('railway.app'))).toEqual([api]);
   });
 });

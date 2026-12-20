@@ -42,7 +42,7 @@ export function verifyPreview(directory) {
   for (const expected of ['127.0.0.1:5180', 'demo-meadcorner', '127.0.0.1:9099', '9199']) {
     assert.ok(bundle.includes(expected), 'Missing local sandbox configuration: ' + expected);
   }
-  for (const forbidden of [probe, 'mead-corner-api-production.up.railway.example.test', 'example-journal.firebasestorage.app']) {
+  for (const forbidden of [probe, 'mead-corner-api-production.up.railway.app', 'mead-corner.firebasestorage.app']) {
     assert.ok(!bundle.includes(forbidden), 'Hosted settings found in a sandbox bundle');
   }
   return bundle;

@@ -60,7 +60,7 @@ export function Layout() {
       onClick={close}
       sx={{ display: 'flex', alignItems: 'center', px: 2, height: 62, flexShrink: 0 }}
     >
-      <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block' }}>Batch Journal</Box>
+      {import.meta.env.VITE_OFFICIAL === '1' ? <Box component="img" src="/grayscale-horizontal-cropped.svg" alt="Mead Corner" sx={{ height: 26, display: 'block', mb: 0 }} /> : <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block' }}>Batch Journal</Box>}
     </Box>
   );
   return (

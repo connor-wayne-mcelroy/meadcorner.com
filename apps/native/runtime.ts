@@ -6,7 +6,7 @@ export function usesSandbox(dev: boolean, buildChannel: string | null, preview?:
   return dev || buildChannel !== 'production' || preview === '1';
 }
 
-export const sandbox = usesSandbox(__DEV__, channel, '1');
+export const sandbox = usesSandbox(__DEV__, channel, process.env.EXPO_PUBLIC_SANDBOX === '0' ? '0' : '1');
 export const webOrigin = sandbox ? 'http://127.0.0.1:5180' : 'https://www.journal.example.test';
 // Keep a literal preview check here so Metro can omit even the public hosted
 // settings at export. The channel guard remains necessary for development clients.

@@ -50,7 +50,7 @@ test('detects missing or weakened headers', () => {
     'x-content-type-options': 'nosniff',
     'permissions-policy': 'camera=(), microphone=(), geolocation=()',
     'strict-transport-security': 'max-age=63072000',
-    'content-security-policy-report-only': 'report-uri https://mead-corner-api-production.up.railway.example.test/csp-report',
+    'content-security-policy-report-only': 'report-uri https://mead-corner-api-production.up.railway.app/csp-report',
   });
   checkHeaders(headers);
   for (const key of headers.keys()) {

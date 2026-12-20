@@ -38,8 +38,8 @@ test('distinguish provider settings, shared dependencies and native submission t
   assert.equal(impact(['apps/api/drizzle/0009.sql']).migrations, true);
   assert.equal(impact(['apps/api-other/config']).api, false);
   const shared = impact(['packages/brewing/recipe.ts']);
-  assert.ok(shared.web && !shared.api && !shared.native);
-  assert.match(summary(shared), /separate release/);
+  assert.ok(shared.web && !shared.api && shared.native);
+  assert.match(summary(shared), /submit both store builds/);
   assert.match(summary(impact(['apps/native/app.json'])), /submit both store builds/);
   assert.match(summary(impact(['storage.rules'])), /explicit Firebase project/);
   assert.match(summary(impact(['.railway/railway.ts'])), /does not apply/);

@@ -95,7 +95,7 @@ function PublicHeader() {
           aria-label="Batch Journal home"
           sx={{ display: 'flex', alignItems: 'center' }}
         >
-          <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block' }}>Batch Journal</Box>
+          {import.meta.env.VITE_OFFICIAL === '1' ? <Box component="img" src="/grayscale-horizontal-cropped.svg" alt="Mead Corner" sx={{ height: 26, display: 'block', mb: 0 }} /> : <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block' }}>Batch Journal</Box>}
         </Box>
         {/* "/" is the app, not the landing page, once someone is signed in
             (unverified users are sent to /verify-email), so its section links
@@ -212,7 +212,7 @@ function PublicFooter() {
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           <Grid size={{ xs: 12, md: 4 }}>
-            <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block', mb: 2 }}>Batch Journal</Box>
+            {import.meta.env.VITE_OFFICIAL === '1' ? <Box component="img" src="/grayscale-horizontal-cropped.svg" alt="Mead Corner" sx={{ height: 26, display: 'block', mb: 2 }} /> : <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block', mb: 2 }}>Batch Journal</Box>}
             <Typography variant="body2" sx={{ color: publicColors.body, maxWidth: 320, mb: 2 }}>
               The batch log for meadmakers.{!independent && ' Free on the web, iPhone and Android.'}
             </Typography>

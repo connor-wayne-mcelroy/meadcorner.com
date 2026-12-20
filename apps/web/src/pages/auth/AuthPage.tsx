@@ -86,7 +86,7 @@ export function AuthPage({ defaultMode = 'signin' }: Props) {
           </Link>
 
           <Box sx={{ textAlign: 'center', mb: 3 }}>
-            <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block', mb: 2 }}>Batch Journal</Box>
+            {import.meta.env.VITE_OFFICIAL === '1' ? <Box component="img" src="/grayscale-horizontal-cropped.svg" alt="Mead Corner" sx={{ height: 26, display: 'block', mb: 2 }} /> : <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block', mb: 2 }}>Batch Journal</Box>}
             <Typography
               component="h1"
               variant="h3"
