@@ -20,8 +20,8 @@ interface Props {
 const COPY: Record<Mode, { heading: string; sub: string }> = {
   signin: { heading: 'Welcome back', sub: 'Sign in to your batches.' },
   signup: {
-    heading: 'Create your free account',
-    sub: independent ? 'Track every batch on the web.' : 'Track every batch, on the web, iPhone and Android.',
+    heading: 'Create your account',
+    sub: independent ? 'Track every batch on the web.' : 'Track every batch on the web, iPhone and Android.',
   },
   'forgot-password': {
     heading: 'Reset your password',
@@ -41,13 +41,13 @@ export function AuthPage({ defaultMode = 'signin' }: Props) {
   // Switching forms changes `mode` but not the URL, so indexing and the
   // canonical follow the route (/signup indexed, /signin not); only the tab
   // title follows the form on screen.
-  const title = mode === 'signup' ? 'Create a free account | Batch Journal' : 'Sign in | Batch Journal';
+  const title = mode === 'signup' ? 'Sign up | Batch Journal' : 'Sign in | Batch Journal';
   usePageMeta(
     defaultMode === 'signup'
       ? {
           title,
           description:
-            'Create a free Batch Journal account to track every mead batch, connect a hydrometer and save nutrient schedules.',
+            'Sign up for Batch Journal to track every mead batch, connect a hydrometer and save nutrient schedules.',
           path: '/signup',
         }
       : { title, noindex: true }

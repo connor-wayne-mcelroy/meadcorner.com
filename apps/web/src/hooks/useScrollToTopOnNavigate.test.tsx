@@ -42,7 +42,7 @@ describe('useScrollToTopOnNavigate', () => {
 
   it('scrolls to the top when a link leaves a fragment for the same page', () => {
     setup();
-    act(() => navigate('/#pricing'));
+    act(() => navigate('/#features'));
     expect(window.scrollTo).not.toHaveBeenCalled();
     act(() => navigate('/'));
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);

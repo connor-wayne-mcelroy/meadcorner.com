@@ -55,7 +55,7 @@ export function ResetPasswordForm({ oobCode }: Props) {
           variant="contained"
           onClick={() => navigate('/auth')}
         >
-          Sign In
+          Sign in
         </Button>
       </Box>
     );

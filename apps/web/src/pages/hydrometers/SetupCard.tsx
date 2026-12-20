@@ -161,7 +161,7 @@ export function SetupCard() {
                 <li>Your Pill shows up below within a few seconds.</li>
               </Box>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                RAPT decides how often a stream forwards readings. On the free plan that has been
+                RAPT decides how often a stream forwards readings. On RAPT&apos;s free plan that has been
                 every 6 hours.
               </Typography>
               <Alert severity="info" sx={{ mb: 2 }}>

@@ -101,7 +101,7 @@ function PublicHeader() {
             (unverified users are sent to /verify-email), so its section links
             only show to signed-out visitors.
             The full row only fits from md;
-            between sm and md show Calculators alone and the short CTA. */}
+            between sm and md show Calculators alone. */}
         <Box
           component="nav"
           aria-label="Main"
@@ -123,16 +123,6 @@ function PublicHeader() {
           {!independent && <Button component={RouterLink} to="/mcp" color="inherit" sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
             AI apps
           </Button>}
-          {!currentUser && (
-            <Button
-              component={RouterLink}
-              to="/#pricing"
-              color="inherit"
-              sx={{ display: { xs: 'none', md: 'inline-flex' } }}
-            >
-              Pricing
-            </Button>
-          )}
         </Box>
         <Box sx={{ flex: 1 }} />
         {currentUser ? (
@@ -151,13 +141,7 @@ function PublicHeader() {
               onClick={() => trackEvent('cta_click', 'marketing', 'header')}
               sx={{ whiteSpace: 'nowrap' }}
             >
-              {/* display:none text is left out of the accessible name too. */}
-              <Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>
-                Get started free
-              </Box>
-              <Box component="span" sx={{ display: { xs: 'inline', md: 'none' } }}>
-                Sign up
-              </Box>
+              Sign up
             </Button>
           </Stack>
         )}
@@ -214,7 +198,7 @@ function PublicFooter() {
           <Grid size={{ xs: 12, md: 4 }}>
             {import.meta.env.VITE_OFFICIAL === '1' ? <Box component="img" src="/grayscale-horizontal-cropped.svg" alt="Mead Corner" sx={{ height: 26, display: 'block', mb: 2 }} /> : <Box component="span" sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', letterSpacing: -0.6, display: 'block', mb: 2 }}>Batch Journal</Box>}
             <Typography variant="body2" sx={{ color: publicColors.body, maxWidth: 320, mb: 2 }}>
-              The batch log for meadmakers.{!independent && ' Free on the web, iPhone and Android.'}
+              The batch log for meadmakers.{!independent && ' Available on the web, iPhone and Android.'}
             </Typography>
             <StoreLinks location="footer" size="small" />
           </Grid>
@@ -227,8 +211,7 @@ function PublicFooter() {
               <>
                 <FooterLink to="/#features">Features</FooterLink>
                 <FooterLink to="/#hydrometers">Hydrometers</FooterLink>
-                <FooterLink to="/#pricing">Pricing</FooterLink>
-                <FooterLink to="/signup">Create an account</FooterLink>
+                <FooterLink to="/signup">Sign up</FooterLink>
                 <FooterLink to="/signin">Sign in</FooterLink>
               </>
             )}

@@ -8,7 +8,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 //
 // Start new pages at the top, but leave Back/Forward to the browser and leave
 // #fragment links to the page that owns the anchor. Leaving a fragment for
-// the same page ("/#pricing" to "/", the header logo) also starts at the top.
+// the same page ("/#features" to "/", the header logo) also starts at the top.
 export function useScrollToTopOnNavigate() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();

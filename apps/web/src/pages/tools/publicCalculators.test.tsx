@@ -111,7 +111,7 @@ describe('public calculators', () => {
 
     // 5 gal = 18.9 L, and Go-Ferm is 1 g per liter.
     expect(await screen.findByText('18.9 g')).toBeInTheDocument();
-    const prompt = screen.getByRole('link', { name: /create a free account/i });
+    const prompt = screen.getByRole('link', { name: /sign up to save schedules/i });
     expect(prompt).toHaveAttribute('href', '/signup?redirect=%2Ftools%2Ftosna30-calculator');
     expect(screen.queryByRole('button', { name: 'Add to Recipe' })).not.toBeInTheDocument();
     expect(protectedCalls()).toEqual([0, 0, 0]);
