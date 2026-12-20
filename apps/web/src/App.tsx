@@ -19,6 +19,7 @@ import { HomeRoute } from './components/HomeRoute';
 const AuthPage = lazyWithReload(() => import('./pages/auth/AuthPage').then((m) => ({ default: m.AuthPage })));
 const BatchDetails = lazyWithReload(() => import('./pages/batch-details').then((m) => ({ default: m.BatchDetails })));
 const Ingredients = lazyWithReload(() => import('./pages/ingredients').then((m) => ({ default: m.Ingredients })));
+const SupportPage = lazyWithReload(() => import('./pages/SupportPage'));
 const McpPage = lazyWithReload(() => import('./pages/McpPage'));
 const Tools = lazyWithReload(() => import('./pages/tools').then((m) => ({ default: m.Tools })));
 const ABVCalculatorPage = lazyWithReload(() => import('./pages/tools/ABVCalculatorPage').then((m) => ({ default: m.ABVCalculatorPage })));
@@ -96,6 +97,7 @@ export function App() {
                       <Ingredients />
                     </ProtectedRoute>
                   } />
+                  {!independent && <Route path="/support" element={<SupportPage />} />}
                   {!independent && <Route path="/mcp" element={<McpPage />} />}
                   <Route path="/tools" element={<Tools />} />
                   <Route path="/tools/abv-calculator" element={<ABVCalculatorPage />} />
