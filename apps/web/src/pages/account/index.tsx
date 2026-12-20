@@ -68,6 +68,14 @@ const AccountPage = () => {
           </Typography>
         )}
       </Box>
+      {!independent && (
+        <Box component="section" sx={{ py: 3, borderBottom: 1, borderColor: 'divider' }}>
+          <Link href="/support">Support Mead Corner</Link>
+          <Typography variant="body2" color="text.secondary" mt={1}>
+            Help with hosting costs, suggest a tool or contribute code.
+          </Typography>
+        </Box>
+      )}
       <Box component="section" py={3}>
         {deleteError && (
           <Alert severity="error">

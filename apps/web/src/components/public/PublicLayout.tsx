@@ -244,6 +244,7 @@ function PublicFooter() {
           </Grid>
           <Grid size={{ xs: 12, md: 3 }}>
             <FooterHeading>Community</FooterHeading>
+            {!independent && <FooterLink to="/support">Support Mead Corner</FooterLink>}
             <Link
               href={X_COMMUNITY_URL}
               target="_blank"

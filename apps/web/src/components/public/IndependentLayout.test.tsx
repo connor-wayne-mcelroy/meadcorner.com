@@ -25,6 +25,7 @@ it('keeps independent accounts separate from the official mobile apps and AI con
   const links = screen.getAllByRole('link').map(link => link.getAttribute('href'));
   expect(links).toContain('mailto:operator@example.test');
   expect(links).not.toContain('/mcp');
+  expect(links).not.toContain('/support');
   expect(links.join(' ')).not.toMatch(/apps\.apple\.com|play\.google\.com|mailto:hello@meadcorner/);
   expect(screen.queryByText(/copy AI setup/i)).toBeNull();
 });

@@ -2,7 +2,7 @@
 
 Mead Corner is a free, open-source mead-making journal licensed under [Apache 2.0](LICENSE). Track batches and gravity readings, plan additions, print bottle labels and link bottles to batches with QR codes.
 
-[Develop locally](#develop-locally) · [Run your own instance](SELF_HOSTING.md) · [Contribute](CONTRIBUTING.md) · [Report a vulnerability](SECURITY.md)
+[Support Mead Corner](https://www.meadcorner.com/support) · [Develop locally](#develop-locally) · [Run your own instance](SELF_HOSTING.md) · [Contribute](CONTRIBUTING.md) · [Report a vulnerability](SECURITY.md)
 
 Development and self-hosted builds use the neutral display name **Batch Journal**. The official artwork stays separate. See [brand guidelines](BRANDING.md) before publishing your own app.
 
