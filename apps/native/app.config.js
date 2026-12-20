@@ -1,6 +1,6 @@
 const IS_DEV = process.env.APP_VARIANT === 'development';
 
-export default ({ config }) => {
+module.exports = ({ config }) => {
   if (process.env.EAS_BUILD_PROFILE === 'production' && process.env.EXPO_PUBLIC_SANDBOX !== '0') {
     throw new Error('Production requires the hosted release configuration');
   }
